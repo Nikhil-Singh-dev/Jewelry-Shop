@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANUJ SONI Jewellers, Bhopal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{maroon:'#4a0d1c',wine:'#2b0710',ivory:'#fbf6ea',gold:'#d4a84b',emerald2:'#0f3d32'},fontFamily:{display:['"Playfair Display"','serif'],body:['Poppins','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+.gold-text{background:linear-gradient(100deg,#a87b25,#f7e3a1,#c9962f,#f7e3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:600}
+.btn-gold{background:linear-gradient(120deg,#b8892e,#f3da8f,#c59a3d);color:#2b0710}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7),transparent 65%);transform:translateX(-100%);animation:shimmer 3.5s infinite}
+@keyframes shimmer{60%,100%{transform:translateX(100%)}}
+.ticker{display:flex;width:max-content;animation:scroll 35s linear infinite}
+.ticker:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.arch{border-radius:999px 999px 14px 14px}
+.zoom{transition:transform .6s}.card:hover .zoom{transform:scale(1.08)}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.show{opacity:1;transform:none}
+#loader{animation:bye .4s 2.5s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.safe{padding-bottom:env(safe-area-inset-bottom)}
+.rate-card{min-width:0}
+.rate-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(74,13,28,.08)}
+.rate-card{transition:transform .25s ease,box-shadow .25s ease}
+.rate-price{font-family:"Poppins",sans-serif;font-size:clamp(1.15rem,4.5vw,1.875rem);font-weight:700;line-height:1.15;white-space:nowrap;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.rate-unit{overflow-wrap:anywhere}
+.rate-label{font-weight:600}
+.trend-up{color:#15803d}
+.trend-down{color:#dc2626}
+.trend-flat{color:#78716c}
+.calculator-total{font-size:clamp(1.35rem,7vw,1.875rem);line-height:1.2}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="bg-ivory text-wine font-body pb-20 md:pb-0">
+
+<div id="loader" class="fixed inset-0 z-50 grid place-items-center bg-wine"><p class="font-display text-3xl gold-text animate-pulse">ANUJ SONI</p></div>
+
+<!-- TICKER + HEADER -->
+<div class="sticky top-0 z-40">
+  <div class="bg-wine text-ivory text-xs py-2 overflow-hidden border-b border-gold/40"><div id="ticker" class="ticker"></div></div>
+  <header class="bg-maroon text-ivory flex items-center justify-between px-5 py-3">
+    <a href="#home" class="font-display text-xl gold-text">ANUJ SONI</a>
+    <nav class="hidden md:flex gap-8 text-sm"><a href="#rates">Rates</a><a href="#calc">Calculator</a><a href="#collection">Collection</a><a href="#customers">Customers</a><a href="#visit">Visit us</a></nav>
+    <a data-call class="btn btn-gold !min-h-[40px] !px-4 text-sm">Call</a>
+  </header>
+</div>
+
+<!-- HERO -->
+<section id="home" class="bg-gradient-to-br from-maroon to-wine text-ivory px-6 py-14 md:py-24">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h1 class="font-display text-4xl md:text-6xl leading-tight gold-text pb-2">Heirlooms in the making, from the city of lakes</h1>
+      <p class="mt-4 text-ivory/80 max-w-md">ANUJ SONI, bridal and everyday jewellery in Bhopal, with today’s metal rates in plain view.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3"><a href="#collection" class="btn btn-gold">Explore Collection</a><a href="#rates" class="btn border border-gold text-gold">Check Live Rates</a></div>
+    </div>
+    <div class="arch mx-auto w-72 h-96 border-2 border-gold p-3"><div class="arch w-full h-full bg-emerald2 grid place-items-center">
+      <svg id="necklace" viewBox="0 0 200 220" class="w-60" role="img" aria-label="Illustration of a kundan necklace"></svg>
+    </div></div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates" class="px-5 py-16 max-w-6xl mx-auto reveal">
+  <h2 class="font-display text-3xl md:text-4xl">Today’s bullion rates</h2>
+  <p class="mt-2 text-sm flex items-center gap-2"><span class="relative flex h-2.5 w-2.5"><span id="ping" class="animate-ping absolute h-full w-full rounded-full"></span><span id="dot" class="relative rounded-full h-2.5 w-2.5"></span></span><span id="status" aria-live="polite"></span></p>
+  <div id="rateCards" class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+  <p class="mt-3 text-xs opacity-70">Indicative rates, excluding GST and making charges. Please confirm at the showroom before buying.</p>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" class="bg-emerald2 text-ivory px-5 py-16 reveal">
+  <div class="max-w-xl mx-auto">
+    <h2 class="font-display text-3xl gold-text">Price calculator</h2>
+    <label class="block mt-6 text-sm">Metal<select id="metal" class="mt-1 w-full h-12 rounded-lg px-3 text-wine bg-ivory"><option value="gold22">Gold 22K</option><option value="gold24">Gold 24K</option><option value="silver">Silver</option></select></label>
+    <label class="block mt-4 text-sm">Weight in grams<input id="weight" type="number" inputmode="decimal" min="0" step="0.1" value="10" class="mt-1 w-full h-12 rounded-lg px-3 text-wine bg-ivory"></label>
+    <label class="block mt-4 text-sm">Making charges: <b id="mkv"></b>%<input id="making" type="range" min="0" max="25" value="12" class="w-full h-10 accent-yellow-500"></label>
+    <div id="result" class="mt-4 border border-gold/60 rounded-xl p-5" aria-live="polite"></div>
+    <p class="mt-3 text-xs opacity-70">Estimate only. Making charges vary by design, stones are extra, and GST is added at 3% on the total.</p>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection" class="px-5 py-16 max-w-6xl mx-auto">
+  <h2 class="font-display text-3xl md:text-4xl">Our collection</h2>
+  <div id="tabs" class="flex gap-2 overflow-x-auto py-4"></div>
+  <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"></div>
+</section>
+
+<!-- TRUST -->
+<section class="bg-wine text-ivory px-5 py-14 reveal">
+  <h2 class="font-display text-3xl text-center gold-text">Why choose us</h2>
+  <div id="trust" class="mt-8 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center"></div>
+</section>
+
+<!-- OLD CUSTOMERS -->
+<section id="customers" class="px-5 py-16 max-w-6xl mx-auto reveal">
+  <h2 class="font-display text-3xl md:text-4xl text-center">Our valued customers</h2>
+  <p class="mt-3 text-center text-sm max-w-md mx-auto">The families who have trusted us with their celebrations.</p>
+  <div id="reviews" class="mt-8 flex md:grid md:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory pb-3"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="visit" class="px-5 py-16 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 reveal">
+  <div>
+    <h2 class="font-display text-3xl">Visit our showroom</h2>
+    <p id="address" class="mt-4"></p>
+    <p id="hours" class="mt-3"></p>
+    <div class="mt-6 flex gap-3"><a data-call class="btn btn-gold">Call now</a><a data-wa class="btn bg-emerald2 text-ivory">WhatsApp</a></div>
+  </div>
+  <!-- Map placeholder: replace this link with your Google Maps <iframe> embed -->
+  <a id="map" target="_blank" rel="noopener" class="min-h-[240px] rounded-2xl border-2 border-dashed border-gold grid place-items-center text-center bg-gold/10"><span><i data-lucide="map-pin" class="mx-auto mb-2"></i>Open in Google Maps</span></a>
+</section>
+<footer class="bg-maroon text-ivory/70 text-center text-xs py-6 px-4">© 2026 ANUJ SONI Jewellers, Bhopal</footer>
+
+<a data-wa aria-label="Chat on WhatsApp" class="fixed right-4 bottom-24 md:bottom-6 z-40 w-14 h-14 rounded-full bg-green-600 text-white grid place-items-center shadow-xl"><i data-lucide="message-circle"></i></a>
+<nav id="bottomNav" class="safe md:hidden fixed bottom-0 inset-x-0 z-40 bg-wine text-gold grid grid-cols-5 text-[11px] border-t border-gold/40"></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+/* ========== EDIT YOUR DETAILS HERE ========== */
+const SHOP = {
+  phone: '+919876543210',          // sample number: replace
+  whatsapp: '919876543210',        // country code, no "+"
+  address: 'Shop 12, New Market, TT Nagar, Bhopal, Madhya Pradesh 462003', // sample address
+  hours: 'Monday to Saturday, 11:00 am – 8:30 pm. Sunday, 12:00 – 6:00 pm.'
+};
+/* ========== EDIT RATES HERE (₹) ========== */
+const RATES = {
+  updated: '2026-12-15T10:00:00+05:30', // change whenever you edit rates
+  useLiveAPI: true,                     // false = always show your own rates
+  items: {
+    gold24:  {label:'Gold 24K',  unit:'10 g',  price:127900, prev:128500},
+    gold22:  {label:'Gold 22K',  unit:'10 g',  price:117250, prev:117800},
+    silver:  {label:'Silver',    unit:'1 kg',  price:170000, prev:175000},
+    platinum:{label:'Platinum',  unit:'10 g',  price:52000,  prev:52000},
+    diamond: {label:'Diamond from', unit:'carat', price:55000, prev:55000},
+    brass:   {label:'Brass / Peetal', unit:'1 kg', price:850, prev:850}
+  },
+  // Converts international spot price to Indian retail (duty + local premium). Tune to your market.
+  premium: {gold:1.09, silver:1.12, platinum:1.08}
+};
+/* Products: add img:'photo.jpg' to any item to show a real photo */
+const PRODUCTS = [
+  {name:'Rajwadi Kundan Bridal Set', w:'85 g', tags:['Bridal','Gold'], icon:'crown'},
+  {name:'Temple Gold Haram',         w:'48 g', tags:['Gold','Bridal'], icon:'sparkles'},
+  {name:'Classic Gold Bangles (pair)', w:'24 g', tags:['Gold','Daily Wear'], icon:'circle'},
+  {name:'Solitaire Diamond Ring',    w:'4 g',  tags:['Diamond'], icon:'gem'},
+  {name:'Diamond Drop Earrings',     w:'6 g',  tags:['Diamond','Daily Wear'], icon:'diamond'},
+  {name:'Silver Payal (pair)',       w:'60 g', tags:['Silver','Daily Wear'], icon:'flower'},
+  {name:'Silver Pooja Thali',        w:'250 g',tags:['Silver'], icon:'sun'},
+  {name:'Bridal Maang Tikka',        w:'12 g', tags:['Bridal','Gold'], icon:'star'}
+];
+
+/* OLD CUSTOMERS: use only real words, with each customer's permission.
+   since = year they first bought (optional), photo = image file (optional) */
+const CUSTOMERS = [
+  {name:'Customer name', area:'Area, Bhopal', since:'Year', words:'Your customer’s own words will appear here.', photo:''},
+  {name:'Customer name', area:'Area, Bhopal', since:'Year', words:'Your customer’s own words will appear here.', photo:''},
+  {name:'Customer name', area:'Area, Bhopal', since:'Year', words:'Your customer’s own words will appear here.', photo:''}
+];
+
+/* ========== APP ========== */
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const wa = msg => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+const icons = () => window.lucide && lucide.createIcons();
+let live = false, stamp = new Date(RATES.updated);
+
+function renderRates(){
+  const list = Object.values(RATES.items);
+  const trend = r => r.price > r.prev ? '<span class="trend-up font-bold" aria-label="Rate increased">▲</span>' : r.price < r.prev ? '<span class="trend-down font-bold" aria-label="Rate decreased">▼</span>' : '<span class="trend-flat" aria-label="No change">–</span>';
+  const row = list.map(r => `<span class="px-5 whitespace-nowrap">${r.label} (${r.unit}) <b class="text-gold">${inr(r.price)}</b> ${trend(r)}</span>`).join('');
+  $('#ticker').innerHTML = row.repeat(4);
+  $('#rateCards').innerHTML = list.map(r => `<div class="rate-card rounded-2xl bg-white border border-gold/40 p-4 sm:p-5"><p class="rate-label text-sm sm:text-base text-wine/75">${r.label}</p><p class="rate-price mt-2 text-wine">${inr(r.price)}</p><p class="rate-unit text-xs sm:text-sm mt-2 leading-tight text-wine/70">per ${r.unit} <span class="ml-1">${trend(r)}</span></p></div>`).join('');
+  const c = live ? 'bg-green-500' : 'bg-amber-500';
+  $('#dot').className = 'relative rounded-full h-2.5 w-2.5 ' + c;
+  $('#ping').className = 'animate-ping absolute h-full w-full rounded-full ' + c;
+  $('#status').textContent = (live ? 'Live estimate for gold, silver and platinum. ' : 'Showroom saved rates. ') + 'Last updated ' + stamp.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+}
+
+async function getJSON(url){
+  const r = await fetch(url, {signal: AbortSignal.timeout(6000)});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+/* Free, key-less APIs. Any failure keeps the saved rates. */
+async function fetchLive(){
+  if(!RATES.useLiveAPI) return;
+  try{
+    const [fx, au, ag, pt] = await Promise.all([
+      getJSON('https://open.er-api.com/v6/latest/USD'),
+      ...['XAU','XAG','XPT'].map(s => getJSON('https://api.gold-api.com/price/' + s))
+    ]);
+    const gram = (d, p) => d.price / 31.1035 * fx.rates.INR * p;
+    const P = RATES.premium, g = gram(au, P.gold) * 10;
+    const next = {gold24:g, gold22:g*22/24, silver:gram(ag,P.silver)*1000, platinum:gram(pt,P.platinum)*10};
+    // Safety check: reject values more than 20% away from your saved rates
+    if(Object.entries(next).some(([k,v]) => !(Math.abs(v / RATES.items[k].price - 1) < .2))) return;
+    for(const [k,v] of Object.entries(next)){
+      const it = RATES.items[k];
+      if(!live) it.prev = it.price;
+      else if(Math.round(v) !== Math.round(it.price)) it.prev = it.price;
+      it.price = v;
+    }
+    live = true; stamp = new Date(); renderRates(); calc();
+  }catch(e){ console.info('Using saved rates:', e.message); }
+}
+
+function calc(){
+  const key = $('#metal').value, grams = Math.max(0, +$('#weight').value || 0), mk = +$('#making').value;
+  const metal = RATES.items[key].price / (key === 'silver' ? 1000 : 10) * grams;
+  const making = metal * mk / 100, gst = (metal + making) * .03;
+  $('#mkv').textContent = mk;
+  const line = (a,b) => `<p class="flex justify-between text-sm"><span>${a}</span><span>${inr(b)}</span></p>`;
+  $('#result').innerHTML = line('Metal value',metal) + line('Making charges',making) + line('GST (3%)',gst) + `<p class="calculator-total font-display gold-text mt-3">${inr(metal+making+gst)}</p>`;
+}
+
+function renderGrid(filter='All'){
+  $('#tabs').innerHTML = ['All','Gold','Silver','Diamond','Bridal','Daily Wear'].map(t => `<button data-tab="${t}" aria-pressed="${t===filter}" class="shrink-0 h-11 px-5 rounded-full border border-maroon text-sm ${t===filter?'bg-maroon text-ivory':''}">${t}</button>`).join('');
+  $('#grid').innerHTML = PRODUCTS.filter(p => filter==='All' || p.tags.includes(filter)).map(p => `
+    <article class="card flex flex-col rounded-2xl bg-white border border-gold/30 p-2">
+      <div class="arch overflow-hidden aspect-[3/4] bg-maroon"><div class="zoom w-full h-full grid place-items-center text-gold">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">`:`<i data-lucide="${p.icon}" class="w-16 h-16" stroke-width="1"></i>`}</div></div>
+      <h3 class="font-display mt-3 leading-snug">${p.name}</h3>
+      <p class="text-xs opacity-70 mb-3">Approx. ${p.w}</p>
+      <a href="${wa(`Namaste! I am interested in the ${p.name} (approx. ${p.w}). Please share the price and details.`)}" target="_blank" rel="noopener" class="btn btn-gold mt-auto !px-2 text-xs">Inquire on WhatsApp</a>
+    </article>`).join('');
+  icons();
+}
+
+$('#trust').innerHTML = [['badge-check','BIS Hallmarked'],['fingerprint','HUID Certified'],['refresh-ccw','100% Buyback Guarantee'],['receipt','Transparent Pricing']]
+  .map(([i,t]) => `<div><i data-lucide="${i}" class="mx-auto w-10 h-10 text-gold"></i><p class="mt-3 text-sm">${t}</p></div>`).join('');
+$('#reviews').innerHTML = CUSTOMERS.map(c => `
+  <figure class="snap-center shrink-0 w-[82%] md:w-auto flex flex-col rounded-2xl bg-white border border-gold/40 p-6 text-center">
+    ${c.photo ? `<img src="${c.photo}" alt="${c.name}" loading="lazy" class="w-20 h-20 mx-auto rounded-full object-cover border-2 border-gold">` : '<div class="w-20 h-20 mx-auto rounded-full bg-maroon text-gold grid place-items-center font-display text-2xl">KH</div>'}
+    <blockquote class="my-4 text-sm leading-relaxed">${c.words}</blockquote>
+    <figcaption class="mt-auto"><p class="font-display text-lg">${c.name}</p><p class="text-xs opacity-70">${c.area}</p>${c.since ? `<p class="text-xs opacity-70">Customer since ${c.since}</p>` : ''}</figcaption>
+  </figure>`).join('');
+$('#bottomNav').innerHTML = [['home','house','Home'],['rates','trending-up','Rates'],['collection','gem','Shop'],['calc','calculator','Price'],['visit','map-pin','Visit']]
+  .map(([h,i,t]) => `<a href="#${h}" class="flex flex-col items-center justify-center h-16"><i data-lucide="${i}" class="w-5 h-5 mb-1"></i>${t}</a>`).join('');
+
+/* Draw the hero necklace */
+let art = '<path d="M20 20Q30 160 100 165Q170 160 180 20" fill="none" stroke="#d4a84b" stroke-width="3"/>';
+for(let i=1;i<12;i++){
+  const t=i/12, x=20+160*t, y=20+580*t*(1-t);
+  art += `<circle cx="${x}" cy="${y}" r="9" fill="#d4a84b"/><circle cx="${x}" cy="${y}" r="5" fill="#fbf6ea"/><circle cx="${x}" cy="${y+16}" r="4" fill="#9b1c3a"/>`;
+}
+$('#necklace').innerHTML = art + '<path d="M100 172l18 20-18 24-18-24z" fill="#fbf6ea" stroke="#d4a84b" stroke-width="5"/>';
+
+$$('[data-call]').forEach(a => a.href = 'tel:' + SHOP.phone);
+$$('[data-wa]').forEach(a => { a.href = wa('Namaste! I would like to know more about your jewellery.'); a.target = '_blank'; a.rel = 'noopener'; });
+$('#address').textContent = SHOP.address;
+$('#hours').textContent = SHOP.hours;
+$('#map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.address);
+$('#tabs').addEventListener('click', e => e.target.dataset.tab && renderGrid(e.target.dataset.tab));
+['#metal','#weight','#making'].forEach(s => $(s).addEventListener('input', calc));
+
+renderRates(); renderGrid(); calc(); icons();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold:.05});
+$$('.reveal').forEach(el => io.observe(el));
+setTimeout(() => $('#loader').remove(), 700);
+fetchLive(); setInterval(fetchLive, 5*60*1000);
+</script>
+</body>
+</html>
